@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Gerenciador de Módulos | Core Digital Aragão{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="admin-topbar">
+            <div>
+                <span class="eyebrow">Engine de módulos</span>
+                <h1>Gerenciador de módulos</h1>
+            </div>
+            <div class="actions">
+                <a href="{{ url_for('admin.module_create') }}" class="btn btn-primary">Novo módulo</a>
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Dashboard</a>
+            </div>
+        </div>
+        <div class="panel table-panel">
+            <table>
+                <thead>
+                    <tr><th>Nome</th><th>Slug</th><th>Tipo</th><th>Rota</th><th>Status</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                    {% for module in modules %}
+                    <tr>
+                        <td>{{ module.name }}</td>
+                        <td>{{ module.slug }}</td>
+                        <td>{{ module.module_type }}</td>
+                        <td>{{ module.route_prefix }}</td>
+                        <td>{{ 'Ativo' if module.is_active else 'Inativo' }}</td>
+                        <td>
+                            <a href="{{ url_for('admin.module_edit', module_id=module.id) }}">Editar</a>
+                            ·
+                            <a href="{{ url_for('admin.module_toggle', module_id=module.id) }}">Alternar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Formulário de Módulo | Core Digital Aragão{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container narrow">
+        <div class="panel auth-panel">
+            <span class="eyebrow">Cadastro de módulo</span>
+            <h1>{{ 'Editar módulo' if module else 'Novo módulo' }}</h1>
+            <form method="post" class="form-grid">
+                <label>Nome
+                    <input type="text" name="name" value="{{ module.name if module else '' }}" required>
+                </label>
+                <label>Slug
+                    <input type="text" name="slug" value="{{ module.slug if module else '' }}" {{ 'readonly' if module else '' }} required>
+                </label>
+                <label>Descrição
+                    <textarea name="description" rows="4" required>{{ module.description if module else '' }}</textarea>
+                </label>
+                <label>Ícone
+                    <input type="text" name="icon" value="{{ module.icon if module else 'grid' }}">
+                </label>
+                <label>Tipo do módulo
+                    <select name="module_type">
+                        {% set current = module.module_type if module else 'saas' %}
+                        <option value="saas" {{ 'selected' if current == 'saas' else '' }}>saas</option>
+                        <option value="institucional" {{ 'selected' if current == 'institucional' else '' }}>institucional</option>
+                        <option value="interno" {{ 'selected' if current == 'interno' else '' }}>interno</option>
+                    </select>
+                </label>
+                <label>Ordem
+                    <input type="number" name="sort_order" value="{{ module.sort_order if module else 0 }}">
+                </label>
+                <label class="check"><input type="checkbox" name="is_public" {% if not module or module.is_public %}checked{% endif %}> Público</label>
+                <label class="check"><input type="checkbox" name="show_in_public" {% if not module or module.show_in_public %}checked{% endif %}> Mostrar na vitrine</label>
+                <label class="check"><input type="checkbox" name="is_active" {% if not module or module.is_active %}checked{% endif %}> Ativo</label>
+                <button type="submit" class="btn btn-primary">Salvar módulo</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

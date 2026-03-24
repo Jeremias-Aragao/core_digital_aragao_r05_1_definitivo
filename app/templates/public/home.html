@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Home | Core Digital Aragão{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="eyebrow">Plataforma central da marca</span>
+            <h1>{{ hero_title }}</h1>
+            <p class="hero-text">{{ hero_subtitle }}</p>
+            <div class="actions">
+                <a href="{{ url_for('public.solutions') }}" class="btn btn-primary">Explorar soluções</a>
+                <a href="{{ url_for('admin.login') }}" class="btn btn-secondary">Entrar</a>
+                <a href="{{ whatsapp_url }}" class="btn btn-secondary">WhatsApp</a>
+            </div>
+        </div>
+        <div class="panel premium-panel">
+            <h3>O que este Core faz</h3>
+            <div class="stats">
+                <div><strong>Core</strong><span>sempre ativo</span></div>
+                <div><strong>Módulos</strong><span>isolados como plugins</span></div>
+                <div><strong>Estrutura</strong><span>pronta para SaaS</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container section-head">
+        <span class="eyebrow">Credibilidade + organização</span>
+        <h2>Uma base única para apresentar, vender e integrar sistemas reais.</h2>
+        <p>O Core Digital Aragão foi pensado para manter a marca forte na frente e o ecossistema organizado por trás.</p>
+    </div>
+    <div class="container feature-grid">
+        <article class="card"><h3>Marca forte</h3><p>Primeira tela pensada para vender sua visão, organização e capacidade de entrega.</p></article>
+        <article class="card"><h3>Admin separado</h3><p>Área administrativa fora da home principal, protegendo a experiência pública do sistema.</p></article>
+        <article class="card"><h3>Plugins seguros</h3><p>Novos sistemas entram como módulos isolados, sem comprometer o núcleo.</p></article>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container section-head">
+        <span class="eyebrow">Ecossistema</span>
+        <h2>Soluções que podem crescer dentro do mesmo núcleo.</h2>
+    </div>
+    <div class="container modules-grid">
+        {% for module in modules %}
+        <article class="module-card">
+            <div class="pill">{{ module.module_type|upper }}</div>
+            <h3>{{ module.name }}</h3>
+            <p>{{ module.description }}</p>
+            <a href="{{ module.route_prefix }}" class="text-link">Saiba mais</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cta-box">
+        <div>
+            <span class="eyebrow">Estrutura pensada para evolução</span>
+            <h2>Hoje, vitrine premium. Amanhã, múltiplos produtos SaaS dentro do mesmo Core.</h2>
+        </div>
+        <a href="{{ url_for('public.contact') }}" class="btn btn-primary">Falar sobre um projeto</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Login Admin | Core Digital Aragão{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container narrow">
+        <div class="panel auth-panel">
+            <span class="eyebrow">Área administrativa</span>
+            <h1>Entrar no controle do Core</h1>
+            <form method="post" class="form-grid">
+                <label>E-mail
+                    <input type="email" name="email" value="admin@digitalaragao.com" required>
+                </label>
+                <label>Senha
+                    <input type="password" name="password" value="123456" required>
+                </label>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

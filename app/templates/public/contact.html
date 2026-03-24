@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Contato | Core Digital Aragão{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container narrow">
+        <span class="eyebrow">Contato</span>
+        <h1>Vamos transformar sua ideia em sistema real.</h1>
+        <p>Use esta área para centralizar seu WhatsApp, formulário, links e canais de contato da marca.</p>
+        <a href="{{ core_settings.get('whatsapp_url', '#') }}" class="btn btn-primary">Falar no WhatsApp</a>
+    </div>
+</section>
+{% endblock %}

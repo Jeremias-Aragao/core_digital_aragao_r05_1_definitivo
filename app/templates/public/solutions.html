@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Soluções | Core Digital Aragão{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <span class="eyebrow">Soluções e módulos</span>
+        <h1>Catálogo público do ecossistema</h1>
+        <div class="modules-grid">
+            {% for module in modules %}
+            <article class="module-card">
+                <div class="pill">{{ module.module_type|upper }}</div>
+                <h3>{{ module.name }}</h3>
+                <p>{{ module.description }}</p>
+                <a href="{{ module.route_prefix }}" class="btn btn-secondary">Abrir módulo</a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

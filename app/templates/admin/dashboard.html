@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Admin | Core Digital Aragão{% endblock %}
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="admin-topbar">
+            <div>
+                <span class="eyebrow">Admin</span>
+                <h1>Dashboard do Core</h1>
+            </div>
+            <div class="actions">
+                <a href="{{ url_for('admin.modules') }}" class="btn btn-secondary">Gerenciar módulos</a>
+                <a href="{{ url_for('admin.logout') }}" class="btn btn-secondary">Sair</a>
+            </div>
+        </div>
+        <div class="feature-grid">
+            <article class="card"><h3>{{ stats.modules_total }}</h3><p>Módulos registrados</p></article>
+            <article class="card"><h3>{{ stats.modules_active }}</h3><p>Módulos ativos</p></article>
+            <article class="card"><h3>{{ stats.modules_public }}</h3><p>Módulos públicos</p></article>
+            <article class="card"><h3>{{ stats.module_saas }}</h3><p>Módulos SaaS</p></article>
+        </div>
+        <div class="panel table-panel">
+            <h3>Resumo do ecossistema</h3>
+            <table>
+                <thead>
+                    <tr><th>Nome</th><th>Slug</th><th>Tipo</th><th>Status</th><th>Vitrine</th></tr>
+                </thead>
+                <tbody>
+                    {% for module in modules %}
+                    <tr>
+                        <td>{{ module.name }}</td>
+                        <td>{{ module.slug }}</td>
+                        <td>{{ module.module_type }}</td>
+                        <td>{{ 'Ativo' if module.is_active else 'Inativo' }}</td>
+                        <td>{{ 'Sim' if module.show_in_public else 'Não' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
